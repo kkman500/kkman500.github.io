@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XP 老系統搬家到 Win 11 實戰教程｜無安裝檔・整機克隆・AI Agent 移植</title>
+<style>
+  :root {
+    --primary: #1a5fb4;
+    --primary-dark: #12457f;
+    --primary-light: #eaf1fb;
+    --text: #22303f;
+    --muted: #5b6b7c;
+    --border: #dbe3ec;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --green: #1a6b45;
+    --green-bg: #e8f6ee;
+    --amber: #a8620a;
+    --amber-bg: #fff5e3;
+    --red: #b7332a;
+    --red-bg: #fdecea;
+    --violet: #5b3f9c;
+    --violet-bg: #f2eefb;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 28px 16px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft JhengHei", "微軟正黑體", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(20, 40, 70, 0.08), 0 2px 6px rgba(20, 40, 70, 0.04);
+    overflow: hidden;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #2f7ad1 100%);
+    color: #fff;
+    padding: 40px 48px 34px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 12.5px;
+    letter-spacing: 0.8px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.94;
+    line-height: 1.75;
+  }
+
+  .content {
+    padding: 36px 48px 24px;
+  }
+
+  /* 導覽流程條 */
+  .flow-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 0 0 32px;
+  }
+
+  .flow-step {
+    display: block;
+    text-decoration: none;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 6px;
+    padding: 10px 10px 9px;
+    text-align: center;
+    color: var(--primary-dark);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  .flow-step:hover {
+    transform: translateY(-2px);
+    background: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(26, 95, 180, 0.12);
+  }
+
+  .flow-step .num {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.6px;
+  }
+
+  .flow-step .label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* 區塊標題 */
+  h2 {
+    font-size: 21px;
+    color: var(--primary-dark);
+    margin: 40px 0 16px;
+    padding: 0 0 10px 14px;
+    border-left: 5px solid var(--primary);
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 20px;
+  }
+
+  h2.first-section {
+    margin-top: 8px;
+  }
+
+  h3 {
+    font-size: 16.5px;
+    color: var(--primary-dark);
+    margin: 22px 0 10px;
+  }
+
+  .stage-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-right: 8px;
+    vertical-align: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  ul, ol {
+    margin: 0 0 16px;
+    padding-left: 1.7em;
+  }
+
+  li {
+    margin: 6px 0;
+  }
+
+  li strong {
+    color: var(--primary-dark);
+  }
+
+  code.inline {
+    font-family: Consolas, "Courier New", Menlo, monospace;
+    background: #eef2f7;
+    color: #0f3a66;
+    border: 1px solid #d5dfe9;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 13.5px;
+  }
+
+  /* 提示框 */
+  .callout {
+    margin: 16px 0 20px;
+    padding: 14px 18px;
+    border-radius: 6px;
+    border-left: 5px solid;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 5px;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+  }
+
+  .callout.info {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: #173a63;
+  }
+
+  .callout.tip {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: #14522f;
+  }
+
+  .callout.warn {
+    background: var(--amber-bg);
+    border-color: var(--amber);
+    color: #704106;
+  }
+
+  .callout.danger {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: #7d2a20;
+  }
+
+  /* 互動式檢查清單 */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 22px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .checklist li {
+    margin: 0;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .checklist li:last-child {
+    border-bottom: 0;
+  }
+
+  .checklist li:nth-child(even) {
+    background: #fafbfd;
+  }
+
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14.5px;
+    transition: background 0.15s ease;
+  }
+
+  .checklist label:hover {
+    background: #f0f6fd;
+  }
+
+  .checklist input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 4px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .checklist input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  /* 雙欄卡片 */
+  .route-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0 20px;
+  }
+
+  .route-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .route-card.alt {
+    border-top-color: var(--violet);
+  }
+
+  .route-card h4 {
+    margin: 0 0 8px;
+    color: var(--primary-dark);
+    font-size: 15.5px;
+  }
+
+  .route-card.alt h4 {
+    color: var(--violet);
+  }
+
+  .route-card p {
+    font-size: 14px;
+    margin: 0;
+    color: #33475b;
+  }
+
+  /* Prompt 區塊 */
+  .prompt-box {
+    position: relative;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 14px 0 20px;
+    font-family: Consolas, "Microsoft JhengHei", monospace;
+    font-size: 13.8px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  /* 表格 */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.3px;
+  }
+
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 11px 14px;
+    font-weight: 700;
+  }
+
+  tbody td {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .footer {
+    margin-top: 40px;
+    padding: 20px 48px;
+    border-top: 1px dashed var(--border);
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 28px 22px 24px; }
+    .hero h1 { font-size: 22px; }
+    .content { padding: 24px 20px 12px; }
+    .flow-bar { grid-template-columns: repeat(2, 1fr); }
+    .route-grid { grid-template-columns: 1fr; }
+    .footer { padding: 18px 20px; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .container { box-shadow: none; border-radius: 0; }
+    .hero { background: #fff !important; color: #000 !important; border-bottom: 2px solid #1a5fb4; padding: 0 0 14px; }
+    .hero-badge { border-color: #666; color: #333; }
+    .copy-btn { display: none; }
+    .flow-bar { page-break-inside: avoid; }
+    .callout, .checklist, .route-grid, .prompt-box, .table-wrap { page-break-inside: avoid; }
+    .prompt-box { background: #f4f6f9 !important; color: #000 !important; border: 1px solid #999; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero" id="top">
+    <div class="hero-badge">GitHub 實戰教程 · 小白友善完整版</div>
+    <h1>沒有安裝檔、沒有原廠！<br>安全把 XP 老系統搬到 Win 11 的 5 關實戰指南</h1>
+    <p>結合「整機克隆隔離」與「AI Agent 輔助移植」，讓沒有深厚 IT 背景的使用者，也能一步步把老程式安全搬到新電腦，做到可回滾、可驗證、不翻車。</p>
+  </header>
+
+  <main class="content">
+
+    <!-- 流程導覽 -->
+    <nav class="flow-bar" aria-label="搬家五關卡導覽">
+      <a href="#step1" class="flow-step">
+        <span class="num">STEP 1</span>
+        <span class="label">備份與拍基線</span>
+      </a>
+      <a href="#step2" class="flow-step">
+        <span class="num">STEP 2</span>
+        <span class="label">整機克隆到新機</span>
+      </a>
+      <a href="#step3" class="flow-step">
+        <span class="num">STEP 3</span>
+        <span class="label">克隆環境體檢</span>
+      </a>
+      <a href="#step4" class="flow-step">
+        <span class="num">STEP 4</span>
+        <span class="label">AI Agent 搬家</span>
+      </a>
+      <a href="#step5" class="flow-step">
+        <span class="num">STEP 5</span>
+        <span class="label">4 層驗收上線</span>
+      </a>
+    </nav>
+
+    <div class="callout info">
+      <div class="callout-title">這份教程適合誰？</div>
+      公司或家裡的舊 Windows XP 電腦快掛了、老軟體的安裝光碟早就不見了、原本的軟體廠商也找不到人，你想把它安全搬到 Windows 11，但超怕搬完打不開或資料少一半。
+    </div>
+
+    <!-- 事前準備 -->
+    <h2 class="first-section">事前準備（搬家工具箱）</h2>
+    <ul>
+      <li><strong>一顆容量夠大的外接硬碟</strong>：用來裝整機備份與克隆映像檔。</li>
+      <li><strong>一張紙或筆記本</strong>：用來抄下原本系統的關鍵數字（例如：客戶筆數、訂單總數）。</li>
+      <li><strong>新電腦（Win 11）管理員權限</strong>：並預先準備虛擬機軟體（如 VirtualBox / VMware / Hyper-V）與可用的 AI Agent。</li>
+    </ul>
+
+    <!-- 第一關 -->
+    <h2 id="step1"><span class="stage-tag">第一關</span>先保命，再動手（備份與拍基線）</h2>
+    <p>搬家最怕「原本就壞了，搬完卻以為是自己搬壞的」。因此在動任何東西之前，先把「現在正常運作的樣子」完整凍結下來。</p>
+    <ol>
+      <li><strong>確認舊系統現在是好的</strong>：打開 XP 上的老軟體，隨便查一筆資料、印一張報表，確認目前運作正常。</li>
+      <li><strong>記下「健康基線」數字</strong>：抄下幾個能代表資料完整性的數字（例如：目前共有 1,250 筆客戶、3,840 張單據）。</li>
+      <li><strong>做兩份完整備份</strong>：將老程式資料夾、資料庫檔案與系統設定備份到外接硬碟，最好<strong>異地再放一份</strong>。</li>
+    </ol>
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span>已確認 XP 老系統目前可正常開啟、查詢與列印</span></label></li>
+      <li><label><input type="checkbox"><span>已抄下關鍵資料筆數作為「健康基線」</span></label></li>
+      <li><label><input type="checkbox"><span>已完成至少兩份備份，且確認檔案大小正常、讀得到</span></label></li>
+    </ul>
+
+    <!-- 第二關 -->
+    <h2 id="step2"><span class="stage-tag">第二關</span>先把原主機整個克隆到新主機（P2V／整機克隆）</h2>
+    <div class="callout tip">
+      <div class="callout-title">為什麼要把「整機克隆」放在拆解之前？</div>
+      因為老系統通常沒有安裝檔與說明書，<strong>直接在原主機上動手風險太高</strong>。先把它完整克隆到新主機的隔離環境（虛擬機）裡，原本的老主機就可以維持不動，後面所有測試、拆解與搬遷都在新主機的副本上進行，隨時都能重來。
+    </div>
+    <ol>
+      <li><strong>完整打包原主機（P2V）</strong>：使用磁碟克隆工具（如 Disk2VHD 或 Clonezilla），將舊 XP 主機的整顆硬碟打包成映像檔或虛擬硬碟（<code class="inline">.vhdx</code> / <code class="inline">.vmdk</code>）。</li>
+      <li><strong>掛載到新主機並開機驗證</strong>：在新主機（Win 11）上透過虛擬機軟體掛載剛剛的映像檔並開機（<strong>與 Win 11 位於同一台實體機器上</strong>）。</li>
+      <li><strong>斷網測試、核對基線</strong>：啟動後先<strong>中斷網路</strong>（避免與還在線上的舊主機搶 IP 或衝突），打開老程式確認是否能正常登入、查詢資料，且關鍵數字與第一關抄下來的基線一致。</li>
+    </ol>
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span>原主機硬碟已完整克隆，且映像檔無損壞</span></label></li>
+      <li><label><input type="checkbox"><span>新主機（Win 11）已能成功開機進入克隆後的 XP 環境</span></label></li>
+      <li><label><input type="checkbox"><span>老程式在克隆環境中運作正常，與原主機行為一致</span></label></li>
+    </ul>
+
+    <!-- 第三關 -->
+    <h2 id="step3"><span class="stage-tag">第三關</span>在克隆環境裡做體檢（依賴盤點）</h2>
+    <p>現在你可以放心地在克隆環境中隨意翻找，不用怕弄壞正式運作的舊主機。先用這 4 個問題找出程式的所有隱藏依賴：</p>
+    <ul>
+      <li><strong>程式本體在哪？</strong>（通常在 <code class="inline">C:\</code>、<code class="inline">C:\Program Files\</code> 或 <code class="inline">D:\</code> 底下）</li>
+      <li><strong>有沒有連資料庫或外掛元件？</strong>（例如舊版 SQL、ODBC、特定字型、VC++ 或 .NET 執行期）</li>
+      <li><strong>設定檔跟連線目標是否分開放？</strong>（例如資料夾裡有 <code class="inline">.ini</code>，但系統的「控制台 → 資料來源 (ODBC)」裡也有設定）</li>
+      <li><strong>有沒有插 USB 硬體鎖或綁定序號？</strong></li>
+    </ul>
+    <div class="callout danger">
+      <div class="callout-title">授權與合規紅線</div>
+      若遇到授權到期、硬體鎖或序號問題，請保留原本的合約、發票與序號，先查明原廠或權利繼受方。<strong>切勿修改／破解授權檔，也不要亂按授權工具中「寫入／註冊／反註冊」的功能做實驗。</strong>
+    </div>
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span>已找出主程式資料夾與所有外部設定檔位置</span></label></li>
+      <li><label><input type="checkbox"><span>已確認是否有資料庫、ODBC 或特定執行期套件依賴</span></label></li>
+      <li><label><input type="checkbox"><span>已記錄授權機制狀態（未進行任何破解或試探性寫入）</span></label></li>
+    </ul>
+
+    <!-- 第四關 -->
+    <h2 id="step4"><span class="stage-tag">第四關</span>利用 AI Agent 把舊程序搬到 Win 11</h2>
+    <div class="callout info">
+      <div class="callout-title">前提條件</div>
+      此時原 XP 主機的克隆虛擬機已成功掛載並開機驗證完成（與目標環境 Win 11 <strong>位於同一台實體機器</strong>上）。這樣 AI Agent 就能同時讀取「克隆環境（舊 XP）」與「宿主環境（新 Win 11）」，自動完成盤點、移植與比對，出錯也能隨時還原。
+    </div>
+
+    <h3>1. 先選搬家路線（決定要讓 AI Agent 做什麼）</h3>
+    <div class="route-grid">
+      <div class="route-card">
+        <h4>路線 A：一般桌面程式／無硬體鎖軟體</h4>
+        <p>請 AI Agent 執行<strong>「檔案＋登錄檔＋執行期」移植</strong>，將程式複製到 <code class="inline">C:\Apps\&lt;程式名&gt;\</code>，補齊 VC++ / .NET 3.5 / VB6 執行期，清洗並匯入必要登錄檔，讓程式直接在 Win 11 原生執行。</p>
+      </div>
+      <div class="route-card alt">
+        <h4>路線 B：老舊 ERP／連資料庫／16 位元軟體</h4>
+        <p>保留克隆虛擬機作為穩定運行環境，請 AI Agent 協助處理<strong>資料夾共享、ODBC／連線目標同步與 Win 11 端捷徑封裝</strong>，不必硬拆核心元件，降低翻車風險。</p>
+      </div>
+    </div>
+
+    <h3>2. 交給 AI Agent 的 4 個標準動作</h3>
+    <ol>
+      <li><strong>自動盤點與產生清單</strong>：讀取克隆環境內的程式資料夾、設定檔（<code class="inline">.ini</code> / <code class="inline">.cfg</code>）、排程工作、ODBC 設定與相關登錄檔鍵值（<code class="inline">HKCU</code> / <code class="inline">HKLM</code>），產出「依賴與路徑對照表」。</li>
+      <li><strong>建立回滾點（改動前先留底）</strong>：任何 Win 11 端的新增或修改前，先備份原始設定檔（<code class="inline">*.orig</code>）並匯出受影響的登錄檔基線，確保失敗可一鍵撤回。</li>
+      <li><strong>執行「單變因」移植</strong>：一次只變更一項設定或元件，改完立即驗證；成功再往下一項推進，出錯就馬上退回上一步。</li>
+      <li><strong>輸出遷移紀錄與驗收報告</strong>：記錄每次變更的「改前 / 改後 / 原因 / 回退方式」，並協助比對程式啟動日誌（Log）與關鍵資料筆數。</li>
+    </ol>
+
+    <h3>3. 可以直接複製給 AI Agent 的指令範本</h3>
+    <div class="prompt-box"><button class="copy-btn" type="button" onclick="copyPrompt(this)">複製指令</button><span id="agentPrompt">目前舊 XP 系統的克隆環境與目標環境 Win 11 在同一台實體機上。請幫我把 &lt;程式名稱&gt; 搬到 Win 11 的 C:\Apps\&lt;程式名稱&gt;\：
+1. 先掃描該程式的目錄、設定檔（.ini/.cfg）、ODBC 與專屬登錄檔鍵值，列出依賴清單給我確認。
+2. 任何修改前先保留 .orig 備份與回退腳本。
+3. 採用單變因方式逐步移植，每一步完成後記錄「改前／改後／驗證結果」。
+4. 禁止修改或破解任何授權檔，若遇到硬體鎖或授權錯誤請停下來回報並查看 Log。</span></div>
+
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span>AI Agent 已產出完整的依賴與路徑對照表</span></label></li>
+      <li><label><input type="checkbox"><span>已保留 Win 11 端原始設定副本（.orig）與回退腳本</span></label></li>
+      <li><label><input type="checkbox"><span>已完成單變因移植，並保留完整變更紀錄</span></label></li>
+      <li><label><input type="checkbox"><span>已確認未觸碰或破解任何授權／註冊機制</span></label></li>
+    </ul>
+
+    <!-- 第五關 -->
+    <h2 id="step5"><span class="stage-tag">第五關</span>通過 4 層驗收才算正式上線</h2>
+    <p>不要只看到程式打開就慶祝！請照順序通過這 4 層驗收，才能安心把老系統切換到新環境上線：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%;">層級</th>
+            <th style="width: 24%;">驗收項目</th>
+            <th>怎麼確認（白話標準）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>L1 可啟動</strong></td>
+            <td>程式能打開</td>
+            <td>能正常啟動、登入、看到主畫面，沒有跳出錯誤視窗。</td>
+          </tr>
+          <tr>
+            <td><strong>L2 資料一致</strong></td>
+            <td>關鍵數字對</td>
+            <td>核對第一關抄下來的客戶筆數、訂單總數，<strong>必須一筆不差</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>L3 流程完整</strong></td>
+            <td>真的能做事</td>
+            <td>實際拿一筆測試資料，從開單、存檔到列印完整跑完一輪。</td>
+          </tr>
+          <tr>
+            <td><strong>L4 可維運</strong></td>
+            <td>出事救得回</td>
+            <td>新環境已做好備份，且確定萬一出錯能退回上一步（或重掛克隆映像檔）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="checklist">
+      <li><label><input type="checkbox"><span>L1 通過：程式可正常啟動與登入</span></label></li>
+      <li><label><input type="checkbox"><span>L2 通過：關鍵資料筆數與第一關基線完全一致</span></label></li>
+      <li><label><input type="checkbox"><span>L3 通過：核心業務流程端到端測試完成</span></label></li>
+      <li><label><input type="checkbox"><span>L4 通過：新環境備份、還原與回退方案已就位</span></label></li>
+    </ul>
+
+    <!-- 常見問題急救包 -->
+    <h2>常見翻車急救包（卡關時先看這裡）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">遇到的症狀</th>
+            <th>可能原因與處理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>能打開，但抓不到資料／抓到舊資料</strong></td>
+            <td>常見的「設定漂移」：只改了主程式路徑，卻忘了同步修改 ODBC 或另一個 <code class="inline">.ini</code> 設定檔。</td>
+          </tr>
+          <tr>
+            <td><strong>中文變亂碼</strong></td>
+            <td>到 Win 11「控制台 → 地區 → 系統管理 → 變更系統地區設定」，確認設為「中文（繁體，台灣）」。</td>
+          </tr>
+          <tr>
+            <td><strong>授權資訊顯示為 0 或空白</strong></td>
+            <td>先別慌！介面會騙人，<strong>直接去查看程式的 Log（日誌檔）</strong>，確認是啟動檢查失敗還是路徑問題。</td>
+          </tr>
+          <tr>
+            <td><strong>改完突然變超慢或連線逾時</strong></td>
+            <td>新系統預設關閉了舊版通訊協議，若為了相容必須暫時開啟，<strong>務必寫下來，等老系統退役後關掉</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">3 句搬家保命口訣</div>
+      <ol style="margin: 6px 0 0; padding-left: 1.4em;">
+        <li><strong>沒有備份，連嘗試的資格都沒有。</strong></li>
+        <li><strong>介面會騙人，日誌（Log）不會。</strong></li>
+        <li><strong>能用但不對，先去找那個沒改到的地方。</strong></li>
+      </ol>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span>XP 老系統跨世代搬家實戰教程（完整版 · 第一關至第五關）</span>
+    <span><a href="#top">▲ 回到頂端</a></span>
+  </footer>
+
+</div>
+
+<script>
+  function copyPrompt(btn) {
+    const text = document.getElementById('agentPrompt').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.innerText;
+      btn.innerText = '已複製 ✓';
+      setTimeout(() => { btn.innerText = original; }, 1800);
+    }).catch(() => {
+      alert('複製失敗，請手動選取文字複製。');
+    });
+  }
+</script>
+</body>
+</html>
