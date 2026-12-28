@@ -561,6 +561,78 @@
       <li><label><input type="checkbox"><span>已確認未觸碰或破解任何授權／註冊機制</span></label></li>
     </ul>
 
+
+    <!-- 路線 A vs 路線 B 比較 -->
+    <h2 id="compare">路線 A vs 路線 B：好處與運行效能全對比</h2>
+    <p>決定要讓 AI Agent 幫你把程式搬出來「原生執行（路線 A）」，還是留在「克隆虛擬機裡繼續跑（路線 B）」？你可以直接看下面這兩張對照表來做決定。</p>
+
+    <h3>1. 路線 A（原生搬移成功）帶來的 3 大好處</h3>
+    <ul>
+      <li><strong>使用體驗與效能更順</strong>：不用每次等待 XP 虛擬機開機，雙擊捷徑就能開；吃得到 Win 11 的高 DPI 縮放、多螢幕拖曳與現代輸入法，剪貼簿與列印也少一層轉譯卡關。</li>
+      <li><strong>維運與安全成本更低</strong>：少了一台常駐的舊系統，就不用長期替 XP 開啟老舊網路協議或共用後門；未來換新電腦只要複製 <code class="inline">C:\Apps\</code> 資料夾＋匯入設定，不用再扛整包龐大的 VM 映像檔。</li>
+      <li><strong>自動化與退場更乾淨</strong>：原生跑在 Win 11 上，排程工作、批次檔或 AI Agent 都更容易直接互動；哪天系統正式退役，直接移除資料夾與設定即可。</li>
+    </ul>
+
+    <h3>2. 運行效能對比：路線 A vs 路線 B</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%;">比較維度</th>
+            <th style="width: 29%;">路線 A：原生搬移（Win 11）</th>
+            <th style="width: 31%;">路線 B：克隆虛擬機（XP VM）</th>
+            <th style="width: 20%;">效能結論</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CPU 開銷</strong></td>
+            <td>僅程式本身與系統呼叫，無 Hypervisor 轉譯層</td>
+            <td>需同時負擔 Guest OS 背景服務＋虛擬硬體模擬</td>
+            <td><strong>路線 A 勝</strong><br>（低負載、更穩）</td>
+          </tr>
+          <tr>
+            <td><strong>記憶體（RAM）</strong></td>
+            <td>依程式實際工作集動態配置</td>
+            <td>需預留固定 RAM 給 XP VM（閒置也占著）</td>
+            <td><strong>路線 A 勝</strong><br>（釋放資源）</td>
+          </tr>
+          <tr>
+            <td><strong>啟動與操作延遲</strong></td>
+            <td>點擊即開、視窗與輸入法零轉譯延遲</td>
+            <td>需先開機／喚醒 VM，跨視窗互動多一層</td>
+            <td><strong>路線 A 勝</strong><br>（體感最直接）</td>
+          </tr>
+          <tr>
+            <td><strong>磁碟與資料庫 I/O</strong></td>
+            <td>直接走 Win 11 檔案系統與快取</td>
+            <td>多一層虛擬磁碟封裝，但舊引擎若依賴 XP 鎖定行為較少踩雷</td>
+            <td><strong>視型態而定</strong><br>（純檔案 A 勝）</td>
+          </tr>
+          <tr>
+            <td><strong>顯示與多螢幕</strong></td>
+            <td>原生支援 DPI 縮放、硬體加速與多螢幕</td>
+            <td>受限於 VM 顯示驅動與解析度同步</td>
+            <td><strong>路線 A 勝</strong></td>
+          </tr>
+          <tr>
+            <td><strong>待機功耗／發熱</strong></td>
+            <td>閒置時幾乎不吃資源</td>
+            <td>背景常駐 XP 排程與索引，功耗較高</td>
+            <td><strong>路線 A 勝</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-title">實務選型建議（別為了原生而硬搬）</div>
+      <ul style="margin: 6px 0 0; padding-left: 1.4em;">
+        <li><strong>優先走路線 A</strong>：單機工具、報表檢視器、高頻開啟的小程式，追求最低資源占用與最佳桌面體驗。</li>
+        <li><strong>保留路線 B</strong>：涉及 16 位元模組、硬體鎖／舊版引擎，或搬移後出現「能開但慢／逾時」且查不出根因的系統——<strong>原生不是終點，穩定可回滾才是。</strong></li>
+      </ul>
+    </div>
+
     <!-- 第五關 -->
     <h2 id="step5"><span class="stage-tag">第五關</span>通過 4 層驗收才算正式上線</h2>
     <p>不要只看到程式打開就慶祝！請照順序通過這 4 層驗收，才能安心把老系統切換到新環境上線：</p>
