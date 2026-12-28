@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歷史日報列表｜KKMan500</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1123916055475199"
+       crossorigin="anonymous"></script>
+  <style>
+    body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #f8fafc; color: #0f172a; margin: 0; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .list { display: grid; gap: 14px; }
+    .item { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; }
+    .meta { font-size: 13px; color: #2563eb; font-weight: 700; margin-bottom: 6px; }
+    .title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .sum { color: #475569; font-size: 14px; margin-bottom: 10px; }
+    a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>歷史日報列表</h1>
+      <a href="/">← 回導覽首頁</a>
+    </div>
+    <div id="all-reports" class="list">載入中...</div>
+  </div>
+  <script>
+    fetch('/reports/reports.json')
+      .then(r => r.json())
+      .then(list => {
+        const box = document.getElementById('all-reports');
+        box.innerHTML = list.map(item => `
+          <article class="item">
+            <div class="meta">${item.date} · ${item.tag}</div>
+            <div class="title">${item.title}</div>
+            <div class="sum">${item.summary}</div>
+            <a href="/reports/${item.file}">閱讀日報 →</a>
+          </article>
+        `).join('');
+      })
+      .catch(() => {
+        document.getElementById('all-reports').textContent = '目前尚無日報資料。';
+      });
+  </script>
+</body>
+</html>
