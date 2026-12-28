@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KKMan500 學習筆記與專案導覽</title>
+  <meta name="description" content="整理德州撲克新手入門教學（NLH Beginner）與各類實用工具、學習筆記的個人導覽網站。" />
+
+  <!-- 👇 在這裡貼上 Google AdSense 提供的 <script> 驗證程式碼 👇 -->
+  <!-- 範例：
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX"
+     crossorigin="anonymous"></script>
+  -->
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    nav a {
+      margin-left: 16px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 28px;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      text-decoration: none;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .info-box p + p {
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="/">KKMan500 導覽首頁</a>
+      <nav>
+        <a href="#projects">精選專案</a>
+        <a href="#about">關於本站</a>
+        <a href="#privacy">隱私權聲明</a>
+        <a href="#contact">聯絡方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>歡迎來到 KKMan500 學習筆記與工具集</h1>
+      <p>
+        這裡整理了個人製作的教學頁面與實用小工具。你可以從下方的專案卡片直接進入各個主題頁面，我們也會持續更新內容與功能。
+      </p>
+      <a class="btn" href="https://kkman500.github.io/nlh-beginner/">前往 NLH 新手教學 →</a>
+    </div>
+
+    <section id="projects">
+      <h2>精選專案與頁面</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">主要內容</span>
+            <h3>NLH Beginner（德州撲克新手入門）</h3>
+            <p>
+              專為初學者整理的無限注德州撲克基礎概念、規則說明與入門導引，幫助你快速建立清晰的操作觀念。
+            </p>
+          </div>
+          <a href="https://kkman500.github.io/nlh-beginner/">立即瀏覽 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">即將推出</span>
+            <h3>更多學習筆記與工具</h3>
+            <p>
+              此區塊預留給後續新增的 GitHub Pages 子專案、策略筆記或實用網頁小工具，敬請期待。
+            </p>
+          </div>
+          <span style="color: #94a3b8; font-size: 0.9rem;">持續整理中</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>關於本站</h2>
+      <div class="info-box">
+        <p>
+          本站為 <strong>kkman500.github.io</strong> 的入口導覽頁，致力於提供結構清楚、易於閱讀的原創教學與整理資料，並透過 GitHub Pages 免費託管與維護。
+        </p>
+        <p>
+          站內所有內容僅供學習與知識交流參考，若有任何內容勘誤或建議，歡迎透過下方聯絡方式與我們交流。
+        </p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>隱私權與廣告聲明</h2>
+      <div class="info-box">
+        <p>
+          本站可能會使用第三方廣告服務（例如 Google AdSense）來展示廣告。第三方供應商（包括 Google）會使用 Cookie，依據使用者先前造訪本站或其他網站的紀錄來放送廣告。
+        </p>
+        <p>
+          使用者可以隨時前往 <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google 廣告設定</a> 選擇停用個人化廣告。
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>聯絡方式</h2>
+      <div class="info-box">
+        <p>
+          若你對網站內容有任何問題、建議或合作需求，可以透過 Email 聯繫：
+          <!-- 👇 請將下方信箱改成你實際使用的聯絡信箱 👇 -->
+          <a href="mailto:kkman500@gmail.com">kkman500@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 KKMan500. All rights reserved.</p>
+  </footer>
+</body>
+</html>
