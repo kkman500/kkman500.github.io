@@ -188,6 +188,11 @@
       font-size: 0.88rem;
       color: var(--muted);
     }
+
+    .card { position: relative; transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .card:hover { border-color: var(--primary); box-shadow: 0 6px 18px rgba(15,23,42,.08); transform: translateY(-2px); }
+    .card .card-hit { position: absolute; inset: 0; z-index: 2; overflow: hidden; text-indent: -9999px; border-radius: inherit; }
+    .card-static { position: relative; }
   </style>
 </head>
 <body>
@@ -224,6 +229,14 @@
             </p>
           </div>
           <a href="https://kkman500.github.io/nlh-beginner/">立即瀏覽 →</a>
+          <a class="card-hit" href="https://kkman500.github.io/nlh-beginner/" aria-label="前往 NLH Beginner 德州撲克新手入門">NLH Beginner（德州撲克新手入門）</a>
+        </article>
+
+        <article class="card">
+          <span class="tag">實戰教學</span>
+          <h3>XP 搬家到 Win 11 實戰教程</h3>
+          <p>沒有安裝檔、沒有原廠支援也能搬：從備份拍基線、整機克隆到新主機、依賴盤點，到用 AI Agent 把舊程式搬到 Win 11，最後用 4 層驗收確認正式上線。卡關時另有翻車急救包。</p>
+          <a class="card-hit" href="https://kkman500.github.io/xp-to-win11.html" aria-label="前往 XP 搬家到 Win 11 實戰教程">XP 搬家到 Win 11 實戰教程</a>
         </article>
 
         <article class="card">
