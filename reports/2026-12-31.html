@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週四 12/31 盤前一日報｜PUT-002 模型紀錄</title>
+<meta name="description" content="PUT-002 台指選擇權波動率指數與夜盤模型紀錄（資料截至 12/30 日盤收盤與當晚夜盤），僅供量化研究與情境演練。">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1123916055475199"
+     crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #eef1f6;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    color: #1b2434;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 100%; padding: 0 0 44px; }
+  .top-nav {
+    background: #16233b;
+    color: #dbe6f6;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .top-nav a { color: #9ec5ff; text-decoration: none; margin-left: 16px; }
+  .top-nav a:hover { text-decoration: underline; }
+
+  .hero {
+    background: linear-gradient(155deg, #16233b 0%, #243c62 62%, #1d3456 100%);
+    color: #fff;
+    padding: 56px 56px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; right: -110px; top: -140px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(82,196,138,.22), rgba(82,196,138,0) 68%);
+  }
+  .kicker { font-size: 26px; letter-spacing: 2px; color: #9fb6d6; font-weight: 600; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; gap: 20px; }
+  .title { font-size: 62px; font-weight: 800; letter-spacing: 2px; margin-top: 14px; line-height: 1.18; }
+  .subtitle { font-size: 27px; color: #b9cae3; margin-top: 16px; }
+  .badge {
+    background: #16a25f; color: #fff; border-radius: 22px;
+    padding: 20px 28px; text-align: center; min-width: 246px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.24);
+    border: 2px solid rgba(255,255,255,.28);
+  }
+  .badge.bear { background: #0f9d58; }
+  .badge .pct { font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+  .badge .lbl { font-size: 25px; margin-top: 10px; font-weight: 700; letter-spacing: 2px; }
+  .hero-line {
+    margin-top: 38px; padding: 26px 30px; border-radius: 18px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16);
+    position: relative; z-index: 1;
+  }
+  .hero-line .big { font-size: 36px; font-weight: 800; line-height: 1.45; }
+  .hero-line .big em { color: #7ef0b5; font-style: normal; }
+  .hero-line .small { font-size: 25px; color: #c8d8ee; margin-top: 12px; line-height: 1.65; }
+
+  .wrap { padding: 0 40px; }
+  .card {
+    background: #fff; border-radius: 26px; padding: 38px 40px;
+    margin-top: 28px; box-shadow: 0 6px 22px rgba(28,42,68,.07);
+  }
+  .sec-title {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 36px; font-weight: 800; margin-bottom: 26px; flex-wrap: wrap;
+  }
+  .sec-num {
+    width: 46px; height: 46px; border-radius: 14px; background: #243c62;
+    color: #fff; font-size: 26px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+  }
+  .sec-sub { font-size: 23px; color: #7a879b; font-weight: 500; margin-left: auto; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  .stat {
+    background: #f6f8fc; border: 1px solid #e4eaf3; border-radius: 18px;
+    padding: 22px 16px; text-align: center;
+  }
+  .stat .v { font-size: 39px; font-weight: 900; letter-spacing: -1px; }
+  .stat .k { font-size: 22px; color: #6c7a90; margin-top: 8px; font-weight: 600; line-height: 1.35; }
+  .neg { color: #0f9d58; }
+
+  .mkt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .mkt-box { border-radius: 18px; padding: 22px; border: 2px solid #e4eaf3; background: #fafbfd; }
+  .mkt-box.spot { border-color: #c6d9f2; background: #f4f8ff; }
+  .mkt-box.dayf { border-color: #e2d4f2; background: #f9f5ff; }
+  .mkt-box.nightf { border-color: #bfe7d1; background: #f2fbf6; }
+  .mkt-box .mh { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+  .mkt-box.spot .mh { color: #2b5d9e; }
+  .mkt-box.dayf .mh { color: #6a4b9e; }
+  .mkt-box.nightf .mh { color: #0b7d47; }
+  .mkt-box .mv { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+  .mkt-box .md { font-size: 22px; color: #5a677b; line-height: 1.6; margin-top: 8px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .col-hd {
+    font-size: 26px; font-weight: 800; padding: 14px 20px; border-radius: 12px 12px 0 0;
+    color: #fff; letter-spacing: 1px;
+  }
+  .col-hd.spot { background: #2b5d9e; }
+  .col-hd.fut { background: #0b7d47; }
+  .ladder { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; }
+  .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 12px; font-size: 24px;
+  }
+  .row .price { font-size: 31px; font-weight: 800; min-width: 158px; letter-spacing: -1px; }
+  .row .desc { color: #4d5a6e; font-size: 23px; flex: 1; line-height: 1.4; }
+  .row.press { background: #fdf3f2; border-left: 7px solid #e06a5a; }
+  .row.press .price { color: #c44e3e; }
+  .row.flat { background: #f7f8fb; border-left: 7px solid #aeb9cb; }
+  .row.flat .price { color: #526075; }
+  .row.divide { background: #fff5e2; border: 2px solid #f3d299; border-left-width: 7px; border-left-color: #e3911a; }
+  .row.divide .price { color: #c47408; }
+  .row.support { background: #ecf8f1; border-left: 7px solid #16a25f; }
+  .row.support .price { color: #0d8650; }
+  .tag { font-size: 20px; font-weight: 800; padding: 5px 12px; border-radius: 9px; white-space: nowrap; }
+  .tag.o { background: #e3911a; color: #fff; }
+  .tag.r { background: #d64545; color: #fff; }
+  .tag.g { background: #0f9d58; color: #fff; }
+
+  .note {
+    margin-top: 22px; padding: 18px 22px; border-radius: 14px;
+    background: #fff8e8; border: 1px solid #f0dcaf;
+    font-size: 24px; line-height: 1.65; color: #7b5710;
+  }
+
+  .scen { display: flex; flex-direction: column; gap: 20px; }
+  .s {
+    border-radius: 20px; padding: 26px 28px; display: flex; gap: 22px; align-items: flex-start;
+    border: 2px solid #e6ebf3; background: #fbfcfe;
+  }
+  .s.green { border-color: #bfe7d1; background: #f2fbf6; }
+  .s.gray { border-color: #dde3ec; background: #f8f9fc; }
+  .s.red { border-color: #f3c9c5; background: #fff6f5; }
+  .s .letter {
+    width: 62px; height: 62px; border-radius: 18px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 900; color: #fff;
+  }
+  .s.green .letter { background: #0f9d58; }
+  .s.gray .letter { background: #78869b; }
+  .s.red .letter { background: #d64545; }
+  .s-body { flex: 1; }
+  .s-head { font-size: 30px; font-weight: 800; line-height: 1.4; }
+  .s-meta { font-size: 24px; color: #66748a; margin-top: 8px; line-height: 1.55; }
+  .s-act {
+    margin-top: 14px; padding: 14px 18px; border-radius: 12px;
+    background: #fff; border: 1px solid #e3e9f2;
+    font-size: 25px; line-height: 1.55;
+  }
+  .s-act strong { font-weight: 800; }
+  .s.green .s-act strong { color: #0b7d47; }
+  .s.red .s-act strong { color: #bf3b3b; }
+  .s.gray .s-act strong { color: #4d5a6e; }
+  .s .act-hd { display: block; font-size: 22px; font-weight: 800; color: #8b97a9; letter-spacing: 1px; margin-bottom: 4px; }
+
+  .box { border-radius: 18px; padding: 26px; font-size: 25px; line-height: 1.75; }
+  .box.ok { background: #eef9f2; border: 2px solid #c6e8d4; }
+  .box h3 { font-size: 28px; font-weight: 800; margin-bottom: 14px; color: #0b7d47; }
+  .box li { list-style: none; padding-left: 26px; position: relative; margin-bottom: 8px; color: #3d495b; }
+  .box li::before { content: "•"; position: absolute; left: 4px; font-weight: 900; color: #0f9d58; }
+
+  .summary-copy { font-size: 25px; line-height: 1.8; color: #4d5a6e; margin-top: 24px; }
+  .footer {
+    margin: 30px 40px 0; padding: 24px 30px; border-radius: 18px;
+    background: #e3e8f0; color: #5a677b; font-size: 23px; line-height: 1.65;
+  }
+  .footer b { color: #334257; }
+
+  @media (max-width: 760px) {
+    .hero { padding: 28px 20px 24px; }
+    .hero-top { flex-direction: column; gap: 16px; }
+    .kicker { font-size: 14px; letter-spacing: 1px; }
+    .title { font-size: 30px; }
+    .subtitle { font-size: 15px; margin-top: 10px; }
+    .badge { min-width: 150px; padding: 10px 16px; border-radius: 14px; }
+    .badge .pct { font-size: 30px; }
+    .badge .lbl { font-size: 14px; margin-top: 6px; }
+    .hero-line { margin-top: 20px; padding: 16px 18px; border-radius: 12px; }
+    .hero-line .big { font-size: 20px; }
+    .hero-line .small { font-size: 15px; margin-top: 8px; }
+    .wrap { padding: 0 12px; }
+    .card { padding: 20px 16px; border-radius: 16px; margin-top: 16px; }
+    .sec-title { font-size: 21px; gap: 10px; margin-bottom: 16px; }
+    .sec-num { width: 30px; height: 30px; font-size: 16px; border-radius: 9px; }
+    .sec-sub { font-size: 13px; margin-left: 0; width: 100%; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .stat { padding: 12px 8px; border-radius: 12px; }
+    .stat .v { font-size: 24px; }
+    .stat .k { font-size: 13px; }
+    .mkt { grid-template-columns: 1fr; gap: 10px; }
+    .mkt-box { padding: 14px; }
+    .mkt-box .mh { font-size: 16px; }
+    .mkt-box .mv { font-size: 22px; }
+    .mkt-box .md { font-size: 13px; }
+    .two { grid-template-columns: 1fr; gap: 14px; }
+    .col-hd { font-size: 15px; padding: 10px 12px; }
+    .row { padding: 10px 12px; gap: 8px; font-size: 14px; }
+    .row .price { font-size: 18px; min-width: 96px; }
+    .row .desc { font-size: 13px; }
+    .tag { font-size: 12px; padding: 3px 8px; }
+    .note { font-size: 14px; padding: 12px 14px; margin-top: 14px; }
+    .scen { gap: 12px; }
+    .s { padding: 14px; gap: 12px; border-radius: 14px; }
+    .s .letter { width: 38px; height: 38px; font-size: 20px; border-radius: 10px; }
+    .s-head { font-size: 17px; }
+    .s-meta { font-size: 14px; }
+    .s-act { font-size: 14px; padding: 10px 12px; margin-top: 10px; }
+    .s .act-hd { font-size: 12px; }
+    .box { font-size: 14px; padding: 16px; }
+    .box h3 { font-size: 17px; }
+    .box li { font-size: 14px; padding-left: 18px; }
+    .summary-copy { font-size: 14px; line-height: 1.7; margin-top: 14px; }
+    .footer { margin: 16px 12px 0; padding: 14px 16px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-nav">
+    <span>KKMan500 量化與模型紀錄</span>
+    <div>
+      <a href="/">導覽首頁</a>
+      <a href="/reports/">歷史日報</a>
+      <a href="/#privacy">隱私權聲明</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="kicker">PUT-002｜台指選擇權波動率指數與夜盤模型</div>
+        <div class="title">週四 12/31 盤前一日報</div>
+        <div class="subtitle">模型觀察與情境演練｜資料截至 週三 12/30 日盤收盤與當晚夜盤</div>
+      </div>
+      <div class="badge bear">
+        <div class="pct">32.3%</div>
+        <div class="lbl">偏空 · 兩級</div>
+      </div>
+    </div>
+    <div class="hero-line">
+      <div class="big">方向<em>偏空</em>，但<em>不追開盤</em>，多半會空手。</div>
+      <div class="small">真正要盯的是<b>夜盤期貨低點 38,215</b>（換算到日盤現貨約 38,101）。守住只是回吐，破了前一交易日日盤現貨那根 +301 就得全吐回去。</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">1</span>昨晚發生了什麼<span class="sec-sub">變的不是恐慌，是夜盤期貨自己洩了氣</span></div>
+      <div class="stats">
+        <div class="stat"><div class="v neg">38,470</div><div class="k">夜盤期貨收<br>（-720）</div></div>
+        <div class="stat"><div class="v neg">-888</div><div class="k">夜盤期貨<br>從高點回吐</div></div>
+        <div class="stat"><div class="v neg">0.22</div><div class="k">夜盤期貨<br>收盤位置落在偏低</div></div>
+        <div class="stat"><div class="v neg">38.08</div><div class="k">波動率指數<br>沒站上 40</div></div>
+      </div>
+      <div class="summary-copy">
+        週三 12/30 日盤現貨收 <b>39,075.91</b>（+301.47），高 39,122.56、低 38,373.31；當晚<b>夜盤期貨</b>開 39,178、高 <b>39,358</b>、低 38,215、收 38,470（漲跌 -720），從高點回吐 888 點。<br>
+        模型 T+1 加權勝率 <b>32.3%</b>（均點 -460，此處為歷史回測統計指標，非保證報酬），主要來自「波動率指數收盤位置貼近最低、夜盤期貨收盤位置偏低（0.22）」；波動率指數收 38.08，沒站上 40，恐慌未升溫。
+      </div>
+
+      <div class="mkt">
+        <div class="mkt-box spot">
+          <div class="mh">日盤現貨（加權指數）</div>
+          <div class="mv">39,075.91</div>
+          <div class="md">週三 12/30 收（+301.47）<br>開 38,718.55｜高 39,122.56｜低 38,373.31</div>
+        </div>
+        <div class="mkt-box dayf">
+          <div class="mh">日盤期貨（推算結算價）</div>
+          <div class="mv">39,190</div>
+          <div class="md">由夜盤收 38,470 - (-720) 反推<br>比現貨高約 114 點（期現價差）</div>
+        </div>
+        <div class="mkt-box nightf">
+          <div class="mh">夜盤期貨（當晚）</div>
+          <div class="mv">38,470</div>
+          <div class="md">開 39,178｜高 39,358<br>低 38,215｜漲跌 -720</div>
+        </div>
+      </div>
+      <div class="note">📌 <strong>先分清楚：</strong>夜盤期貨的「-720」是相對<b>日盤期貨結算價</b>算的，不是相對日盤現貨收盤算的。換算到現貨要扣掉約 114 點期現價差，夜盤期貨收 38,470 約對應現貨 38,356（僅為推算參考，非預測）。</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">2</span>價位階梯<span class="sec-sub">現貨與期貨分開看，別跨市場直接比</span></div>
+      <div class="two">
+        <div>
+          <div class="col-hd spot">日盤現貨價位（盤中看這些）</div>
+          <div class="ladder">
+            <div class="row press"><div class="price">39,621.20</div><div class="desc">近 10 日現貨高</div><span class="tag r">壓力</span></div>
+            <div class="row press"><div class="price">39,122.56</div><div class="desc">週三 12/30 現貨高</div><span class="tag r">壓力</span></div>
+            <div class="row flat"><div class="price">39,075.91</div><div class="desc">週三 12/30 現貨收｜附近是關鍵位置</div><span class="tag o">認錯線</span></div>
+            <div class="row divide"><div class="price">約 38,101</div><div class="desc">夜盤期貨低 38,215 換算到現貨</div><span class="tag o">分水嶺</span></div>
+            <div class="row support"><div class="price">37,208.29</div><div class="desc">近 5 日現貨低</div><span class="tag g">支撐</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="col-hd fut">期貨價位（日盤期貨＋夜盤期貨）</div>
+          <div class="ladder">
+            <div class="row press"><div class="price">39,358</div><div class="desc">夜盤期貨高，短線不易摸到</div><span class="tag r">壓力</span></div>
+            <div class="row flat"><div class="price">39,190</div><div class="desc">日盤期貨結算（推算）｜夜盤漲跌基準</div></div>
+            <div class="row flat"><div class="price">38,470</div><div class="desc">夜盤期貨收｜約對應現貨 38,356</div></div>
+            <div class="row divide"><div class="price">38,215</div><div class="desc">夜盤期貨低｜情緒分水嶺</div><span class="tag o">分水嶺</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note">⚠️ <strong>怎麼用：</strong>盤中盯的是<b>日盤現貨</b>，看左欄；右欄為<b>期貨</b>對照。左欄「約 38,101」以 114 點期現價差反推，實際開盤價差可能變動。</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">3</span>沙盤推演<span class="sec-sub">以下價位皆指日盤現貨，僅供規則驗證</span></div>
+      <div class="scen">
+        <div class="s green">
+          <div class="letter">A</div>
+          <div class="s-body">
+            <div class="s-head">日盤現貨低開後一路往下，跌破約 38,101</div>
+            <div class="s-meta">代表：夜盤期貨 888 點回吐確認，空頭接手，往 37,208.29 找底。</div>
+            <div class="s-act"><span class="act-hd">對應動作</span><strong>空手看它跌，不追空。</strong>開盤就是黑的，等不到「轉紅」就放棄；支撐附近風險回報較差。</div>
+          </div>
+        </div>
+        <div class="s green">
+          <div class="letter">B</div>
+          <div class="s-body">
+            <div class="s-head">日盤現貨反彈到 39,075.91 附近翻紅，但沒站穩</div>
+            <div class="s-meta">代表：盤中出現符合紀律的反抽測試位。</div>
+            <div class="s-act"><span class="act-hd">對應動作</span><strong>可依個人交易規則輕倉偏空測試，停損設在 39,075.91 之上。</strong>站穩即認錯出場，不攤平。</div>
+          </div>
+        </div>
+        <div class="s gray">
+          <div class="letter">C</div>
+          <div class="s-body">
+            <div class="s-head">日盤現貨開在約 38,101～39,075.91 之間橫盤磨</div>
+            <div class="s-meta">代表：多空皆未確認，屬低把握區間。</div>
+            <div class="s-act"><span class="act-hd">對應動作</span><strong>觀望等方向。</strong>不猜底、不摸頭，不為補單破壞紀律。</div>
+          </div>
+        </div>
+        <div class="s red">
+          <div class="letter">D</div>
+          <div class="s-body">
+            <div class="s-head">日盤現貨站穩 39,075.91 之上，甚至上攻 39,122.56</div>
+            <div class="s-meta">代表：昨晚弱勢被修復，偏空假設失效。</div>
+            <div class="s-act"><span class="act-hd">對應動作</span><strong>認錯、當日放棄偏空操作。</strong>不逆勢硬空，也不急著追多。</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">⚠️ 本表為<strong>條件對照</strong>，不是價格預測；所有部位 sizing 與風控皆應依自身帳戶承受度執行。</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">4</span>歷史樣本統計<span class="sec-sub">僅供回測參考</span></div>
+      <div class="box ok">
+        <h3>✓ 樣本觀察紀錄</h3>
+        <ul>
+          <li>夜盤期貨收盤位置偏低（0.22）：37 筆 40.5% 收紅，平均 -283</li>
+          <li>夜盤期貨大跳空下（-720）：39 筆 20.5% 收紅，平均 -715</li>
+          <li>夜盤期貨從高點回吐逾 700：48 筆 18.8% 收紅，平均 -789</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b>一句話收尾：</b>日盤現貨分水嶺約 38,101（對應夜盤期貨低 38,215），關鍵線 39,075.91。<br>
+    <b>免責聲明：</b>本頁為歷史統計與情境紀錄，不構成任何投資建議、招攬或代操；市場有風險，交易前請自行查證官方數據。
+  </div>
+</div>
+</body>
+</html>
+```[cite: 9]
+
